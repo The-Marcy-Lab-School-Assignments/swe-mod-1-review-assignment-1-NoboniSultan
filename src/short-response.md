@@ -28,7 +28,8 @@ In your response, make sure to cover the following details:
 
 ### Response 1
 
-Your response...
+A function call is an **expression**, which means it produces a value when evaluated. In the example, `double(5)` evaluates to `10` because the function returns `num * 2`. The value a function call resolves to is determined by the `return` statement inside the function. If a function does not explicitly return a value, it resolves to `undefined` by default. For instance, a function that only performs a `console.log` or modifies data without returning anything will evaluate to `undefined`.
+
 
 ---
 
@@ -76,40 +77,42 @@ console.log(userProfile); // reuben ogbonna (RO) - Age: 24
 ```
 Callstack: (recent calls at the top)
 ---------------------------
-[           ]
-[           ]
-[           ]
-[           ]
+[getFirstLetter()]
+[extractInitials()]
+[buildProfile()]
+[Global Scope]
 
 
 Variables by Scope:
 ---------------------------
 Global Scope:
-- buildProfile = ?
-- createFullName = ?
-- extractInitials = ?
-- getFirstLetter = ?
-- userProfile = ?
+- buildProfile = function
+- createFullName = function
+- extractInitials = function
+- getFirstLetter = function
+- userProfile = waiting for return from `buildProfile("reuben", "ogbonna", 24)`
 
 buildProfile() scope:
-- firstName = ?
-- lastName = ?
-- age = ?
-- fullName = ?
-- initials = ?
-- bio = ?
+- firstName = "reuben"
+- lastName = "ogbonna"
+- age = 24
+- fullName = waiting for return from `createFullName("reuben", "ogbonna")
+- initials = waiting for return from `extractInitials("reuben", "ogbonna")`
+- bio = undefined
 
 createFullName() scope:
-- (list any parameters/variables)
+- first = "reuben"
+- last = "ogbonna"
+- fullName = waiting for return
 
 extractInitials() scope:
-- first = ?
-- last = ?
-- firstInitial = ?
-- lastInitial = ?
+- first = "reuben"
+- last = "ogbonna"
+- firstInitial = waiting for return from `getFirstLetter("reuben")
+- lastInitial = undefined
 
 getFirstLetter() scope:
-- name = ?
+- name = "reuben"
 ```
 
 ---
@@ -147,7 +150,15 @@ console.log(count);
 
 ### Response 3
 
-Your response...
+#### Example A:
+Prints `1`. The function modifies the `count` variable in the **global scope**. Since no `let` or `const` is declared inside the function, it accesses and updates the global `count`.
+
+#### Example B:
+Prints `0`. The function declares a new local variable `count` inside its scope with `let` which **shadows** the global variable. Modifying the local `count` does not affect the global `count`.
+
+#### Explanation:
+The difference is due to variable shadowing and scope. In Example B, the inner `count` exists only within the function, leaving the global `count` unchanged.
+
 
 ---
 
@@ -173,7 +184,7 @@ Which approach would you choose and why? In your answer, identify at least one p
 
 ### Response 4
 
-Your response...
+I would choose Approach B because it safely creates a **new array** without mutating the original. Approach A has a potential bug: if the `nameToRemove` does not exist in the array, `indexOf` returns `-1`, and `splice(-1, 1)` will remove the last element unintentionally. The tradeoff is that Approach A is more concise and mutates the array in place, while Approach B is slightly longer but safer because it avoids unintended side effects.
 
 ---
 
@@ -183,9 +194,9 @@ Label the basic array methods below with a 1-sentence description of what they d
 
 ### Response 5
 
-- `push(value)` - ???
-- `pop()` - ???
-- `shift()` - ???
-- `unshift(value)` - ???
-- `splice(index, deleteCount)` - ???
-- `slice(start, end)` - ???
+- `push(value)` - Adds one or more elements to the end of the array (mutating).
+- `pop()` - Removes the last element of the array and returns it (mutating).
+- `shift()` - Removes the first element of the array and return it (mutating).
+- `unshift(value)` - Adds one or more elements to the start of the array (mutating).
+- `splice(index, deleteCount)` - Removes or replaces elements at a specific index (mutating).
+- `slice(start, end)` - Returns a shallow copy of a portion of the array without changing the original (non-mutating).
