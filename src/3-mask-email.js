@@ -1,5 +1,11 @@
 const maskEmail = (email) => {
-
+    const trimmed = email.trim();
+    const [username, domain] = trimmed.split(`@`);
+    if (username.length <= 2) {
+        return trimmed;
+    }
+    const maskedUsername = username[0] + `***`;
+    return `${maskedUsername}@${domain}`;
 }
 
 console.log(maskEmail("maya.rodriguez@example.com"));

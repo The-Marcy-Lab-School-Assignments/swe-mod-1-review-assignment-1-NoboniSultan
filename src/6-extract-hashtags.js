@@ -1,6 +1,8 @@
 const extractHashtags = (post) => {
-  // Your code here
-}
+  const matches = post.match(/#[\w]+/g);
+
+  return matches ? matches : [];
+};
 
 console.log(extractHashtags("Love this #coding bootcamp! #javascript #WebDev"));
 // ["#coding", "#javascript", "#WebDev"]

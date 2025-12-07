@@ -1,13 +1,14 @@
 const createGreeting = (name) => {
-  // Your code here
+  return `Hello, ${name}`;
 }
 
 const addExcitement = (message) => {
-  // Your code here
+  return message + `!!`;
 }
 
 const greetWithExcitement = (name) => {
-  // Your code here - use the two functions above
+  const greeting = createGreeting(name);
+  return addExcitement(greeting);
 }
 
 console.log(createGreeting("Alex")); // Should print: "Hello, Alex"
